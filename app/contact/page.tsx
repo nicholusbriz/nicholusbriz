@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { Mail, Phone, MapPin, Send, GitFork, Link2, MessageCircle, Code, Users, Briefcase, GraduationCap, Rocket, Coffee, Clock, Globe, Linkedin, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, GitFork, Link2, MessageCircle, Code, Users, Briefcase, GraduationCap, Rocket, Coffee, Clock, Globe } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ContactPage() {
