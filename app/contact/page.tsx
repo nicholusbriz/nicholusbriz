@@ -85,42 +85,42 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h1 className="text-5xl sm:text-6xl font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl font-bold mb-6">
                 Let's Build
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-chart-2">
                   Something Amazing
                 </span>
               </h1>
-              <p className="text-xl text-gray-600 max-w-2xl mb-8">
+              <p className="text-xl text-muted-foreground max-w-2xl mb-8">
                 I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
               </p>
-              <div className="flex items-center gap-4 text-gray-500">
+              <div className="flex items-center gap-4 text-muted-foreground">
                 <Clock className="w-5 h-5" />
                 <span>Usually replies within 24 hours</span>
               </div>
             </div>
 
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-3xl transform rotate-3" />
-              <div className="relative bg-white rounded-3xl p-8 shadow-xl border border-gray-200">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-chart-2/10 rounded-2xl transform rotate-3" />
+              <div className="relative bg-card rounded-2xl p-6 shadow-xl border border-border">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center">
-                    <Send className="w-7 h-7 text-indigo-600" />
+                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center">
+                    <Send className="w-7 h-7 text-primary" />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold">Quick Contact</h3>
-                    <p className="text-gray-500">Send me a message directly</p>
+                    <p className="text-muted-foreground">Send me a message directly</p>
                   </div>
                 </div>
                 <a
                   href="mailto:turyamurebanicholus@gmail.com"
-                  className="block w-full text-center px-8 py-4 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
+                  className="block w-full text-center px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
                 >
                   Send Me an Email
                 </a>
@@ -131,20 +131,20 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Methods - Large cards */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-muted">
         <div className="mx-auto max-w-7xl">
           <div className="grid md:grid-cols-3 gap-6">
             {contactMethods.map((method) => {
               const Icon = method.icon;
               const content = (
-                <div className="relative overflow-hidden rounded-3xl bg-white p-8 border border-gray-200 hover:border-indigo-300 transition-all hover:shadow-lg group">
+                <div className="relative overflow-hidden rounded-2xl bg-card p-6 border border-border hover:border-primary/40 transition-all hover:shadow-lg group">
                   <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${method.color} opacity-10 rounded-full transform translate-x-8 -translate-y-8 group-hover:scale-110 transition-transform`} />
                   <div className={`w-16 h-16 bg-gradient-to-br ${method.color} rounded-2xl flex items-center justify-center mb-6`}>
                     <Icon className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold mb-2">{method.title}</h3>
-                  <p className="text-lg text-gray-900 mb-2">{method.value}</p>
-                  <p className="text-gray-500">{method.description}</p>
+                  <p className="text-lg text-foreground mb-2">{method.value}</p>
+                  <p className="text-muted-foreground">{method.description}</p>
                 </div>
               );
 
@@ -179,7 +179,7 @@ export default function ContactPage() {
                   <div className={`h-full ${social.color} rounded-2xl p-6 text-white hover:opacity-90 transition-opacity`}>
                     <Icon className="w-8 h-8 mb-4" />
                     <h3 className="text-xl font-bold mb-2">{social.title}</h3>
-                    <p className="text-white/80">{social.description}</p>
+                    <p className="text-primary-foreground/80">{social.description}</p>
                   </div>
                 </a>
               );
@@ -189,7 +189,7 @@ export default function ContactPage() {
       </section>
 
       {/* Services - Bento grid */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-muted">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-bold mb-8">Let's Collaborate On</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -198,11 +198,11 @@ export default function ContactPage() {
               return (
                 <div
                   key={service.title}
-                  className={`bg-white rounded-2xl p-6 border border-gray-200 hover:border-indigo-300 transition-colors ${index === 0 ? 'md:col-span-2' : ''}`}
+                  className={`bg-card rounded-2xl p-6 border border-border hover:border-primary/40 transition-colors ${index === 0 ? 'md:col-span-2' : ''}`}
                 >
-                  <Icon className="w-8 h-8 text-indigo-600 mb-4" />
+                  <Icon className="w-8 h-8 text-primary mb-4" />
                   <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-                  <p className="text-gray-600">{service.description}</p>
+                  <p className="text-muted-foreground">{service.description}</p>
                 </div>
               );
             })}
@@ -216,26 +216,26 @@ export default function ContactPage() {
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <h2 className="text-3xl font-bold mb-4">Working Hours</h2>
-              <p className="text-gray-600 mb-8">
+              <p className="text-muted-foreground mb-8">
                 I'm available for projects and consultations during these hours. Feel free to reach out anytime, and I'll get back to you as soon as possible.
               </p>
               <div className="space-y-4">
                 {workingHours.map((schedule) => (
-                  <div key={schedule.day} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-                    <span className="font-medium text-gray-900">{schedule.day}</span>
-                    <span className="text-gray-600">{schedule.hours}</span>
+                  <div key={schedule.day} className="flex items-center justify-between p-4 bg-muted rounded-xl">
+                    <span className="font-medium text-foreground">{schedule.day}</span>
+                    <span className="text-muted-foreground">{schedule.hours}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl p-8 text-white">
+            <div className="bg-gradient-to-br from-primary to-chart-2 rounded-2xl p-6 text-primary-foreground">
               <Globe className="w-12 h-12 mb-6" />
               <h3 className="text-2xl font-bold mb-4">Global Availability</h3>
-              <p className="text-white/90 mb-6">
+              <p className="text-primary-foreground/90 mb-6">
                 While I'm based in Kampala, Uganda (EAT timezone), I'm open to remote work with clients and teams worldwide.
               </p>
-              <div className="flex items-center gap-2 text-white/80">
+              <div className="flex items-center gap-2 text-primary-foreground/80">
                 <MapPin className="w-5 h-5" />
                 <span>Kampala, Uganda (EAT)</span>
               </div>
@@ -245,48 +245,48 @@ export default function ContactPage() {
       </section>
 
       {/* Quick Links */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-muted">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-bold mb-8">Explore More</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <Link
               href="/projects"
-              className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-indigo-300 transition-all hover:shadow-lg"
+              className="group bg-card rounded-2xl p-6 border border-border hover:border-primary/40 transition-all hover:shadow-lg"
             >
-              <Briefcase className="w-12 h-12 text-indigo-600 mb-4 group-hover:scale-110 transition-transform" />
+              <Briefcase className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
               <h3 className="text-xl font-bold mb-2">View Projects</h3>
-              <p className="text-gray-600">See my recent work and case studies</p>
+              <p className="text-muted-foreground">See my recent work and case studies</p>
             </Link>
             <Link
               href="/skills"
-              className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-indigo-300 transition-all hover:shadow-lg"
+              className="group bg-card rounded-2xl p-6 border border-border hover:border-primary/40 transition-all hover:shadow-lg"
             >
-              <Code className="w-12 h-12 text-indigo-600 mb-4 group-hover:scale-110 transition-transform" />
+              <Code className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
               <h3 className="text-xl font-bold mb-2">My Skills</h3>
-              <p className="text-gray-600">Technologies and tools I work with</p>
+              <p className="text-muted-foreground">Technologies and tools I work with</p>
             </Link>
             <Link
               href="/about"
-              className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-indigo-300 transition-all hover:shadow-lg"
+              className="group bg-card rounded-2xl p-6 border border-border hover:border-primary/40 transition-all hover:shadow-lg"
             >
-              <GraduationCap className="w-12 h-12 text-indigo-600 mb-4 group-hover:scale-110 transition-transform" />
+              <GraduationCap className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
               <h3 className="text-xl font-bold mb-2">About Me</h3>
-              <p className="text-gray-600">Learn more about my journey and values</p>
+              <p className="text-muted-foreground">Learn more about my journey and values</p>
             </Link>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-50 to-purple-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gradient-to-br from-primary/5 to-chart-2/5">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Start?</h2>
-          <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold mb-6">Ready to Start?</h2>
+          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
             Send me a message and let's discuss how we can work together to bring your ideas to life.
           </p>
           <a
             href="mailto:turyamurebanicholus@gmail.com"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
           >
             <Mail size={20} />
             Send Me an Email

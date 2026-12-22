@@ -68,9 +68,9 @@ export default function AboutContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       {/* Hero - Split layout */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left - Image */}
@@ -82,11 +82,11 @@ export default function AboutContent() {
             >
               <div className="relative aspect-square max-w-md mx-auto">
                 {/* Background shapes */}
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-3xl transform rotate-3" />
-                <div className="absolute inset-4 bg-gradient-to-br from-indigo-200 to-purple-200 rounded-3xl transform -rotate-2" />
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-chart-2/10 rounded-2xl transform rotate-3" />
+                <div className="absolute inset-4 bg-gradient-to-br from-primary/15 to-chart-2/15 rounded-2xl transform -rotate-2" />
 
                 {/* Main image */}
-                <div className="absolute inset-8 rounded-full overflow-hidden border-4 border-white shadow-2xl">
+                <div className="absolute inset-8 rounded-full overflow-hidden border-4 border-card shadow-2xl">
                   <Image
                     src="/nicholusbriz.png"
                     alt="ATBRIZ"
@@ -101,15 +101,15 @@ export default function AboutContent() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5, duration: 0.6 }}
-                  className="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-xl p-4 border border-gray-100"
+                  className="absolute -bottom-4 -right-4 bg-card rounded-2xl shadow-xl p-4 border border-border"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                      <Target className="w-6 h-6 text-green-600" />
+                    <div className="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center">
+                      <Target className="w-6 h-6 text-emerald-500" />
                     </div>
                     <div>
-                      <p className="font-bold text-gray-900">5+ Years</p>
-                      <p className="text-sm text-gray-500">Experience</p>
+                      <p className="font-bold text-foreground">5+ Years</p>
+                      <p className="text-sm text-muted-foreground">Experience</p>
                     </div>
                   </div>
                 </motion.div>
@@ -123,26 +123,26 @@ export default function AboutContent() {
               initial="hidden"
               animate="visible"
             >
-              <motion.div variants={reveal} className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 rounded-full">
-                <span className="h-2 w-2 rounded-full bg-indigo-600 animate-pulse" />
-                <span className="text-sm font-medium text-indigo-700">Software Engineer</span>
+              <motion.div variants={reveal} className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full">
+                <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                <span className="text-sm font-medium text-primary">Software Engineer</span>
               </motion.div>
 
               <motion.h1
                 variants={reveal}
-                className="text-5xl sm:text-6xl font-bold tracking-tight leading-[1.1]"
+                className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.1]"
               >
                 I'm
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-chart-2">
                   ATBRIZ
                 </span>
               </motion.h1>
 
-              <motion.p variants={reveal} className="text-xl text-gray-600 max-w-2xl">
+              <motion.p variants={reveal} className="text-xl text-muted-foreground max-w-2xl">
                 Nicholus Turyamureba — Software engineer based in Kampala, Uganda, building innovative solutions that make a difference.
               </motion.p>
 
-              <motion.p variants={reveal} className="text-gray-600 max-w-2xl">
+              <motion.p variants={reveal} className="text-muted-foreground max-w-2xl">
                 With expertise in full-stack development, I specialize in creating robust applications using modern technologies like React, Next.js, Node.js, and various cloud services. My journey in tech started in 2004, and since then, I've been committed to continuous learning and community building.
               </motion.p>
 
@@ -150,7 +150,7 @@ export default function AboutContent() {
                 <a
                   href="/NICHOLUS TURYAMUREBA (ATBRIZ).pdf"
                   download
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
                 >
                   <Download size={18} />
                   Download Resume
@@ -158,7 +158,7 @@ export default function AboutContent() {
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-4 border-2 border-gray-200 rounded-xl font-medium hover:border-gray-300 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 border-2 border-border rounded-xl font-medium hover:border-border transition-colors"
                 >
                   Get In Touch
                 </Link>
@@ -169,7 +169,7 @@ export default function AboutContent() {
       </section>
 
       {/* Stats - Bento style */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-muted">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
@@ -184,11 +184,11 @@ export default function AboutContent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-indigo-300 transition-colors"
+                className="bg-card rounded-2xl p-6 border border-border hover:border-primary/40 transition-colors"
               >
-                <stat.icon className="w-8 h-8 text-indigo-600 mb-4" />
-                <div className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</div>
-                <div className="text-sm text-gray-500">{stat.label}</div>
+                <stat.icon className="w-8 h-8 text-primary mb-4" />
+                <div className="text-3xl font-bold text-foreground mb-1">{stat.value}</div>
+                <div className="text-sm text-muted-foreground">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -196,16 +196,16 @@ export default function AboutContent() {
       </section>
 
       {/* Values - Asymmetric grid */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8">
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            className="mb-16"
+            className="mb-10"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-4">What I Value</h2>
-            <p className="text-xl text-gray-600">Principles that guide my work</p>
+            <h2 className="text-3xl font-bold mb-4">What I Value</h2>
+            <p className="text-xl text-muted-foreground">Principles that guide my work</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-6">
@@ -216,13 +216,13 @@ export default function AboutContent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-gray-50 rounded-3xl p-8 hover:bg-indigo-50 transition-colors group"
+                className="bg-muted rounded-2xl p-6 hover:bg-primary/10 transition-colors group"
               >
-                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
-                  <value.icon className="w-7 h-7 text-indigo-600" />
+                <div className="w-14 h-14 bg-card rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                  <value.icon className="w-7 h-7 text-primary" />
                 </div>
                 <h3 className="text-2xl font-bold mb-3">{value.title}</h3>
-                <p className="text-gray-600">{value.description}</p>
+                <p className="text-muted-foreground">{value.description}</p>
               </motion.div>
             ))}
           </div>
@@ -230,7 +230,7 @@ export default function AboutContent() {
       </section>
 
       {/* Video Section */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 bg-gray-900">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gray-900">
         <div className="mx-auto max-w-5xl">
           <motion.div
             className="text-center mb-12"
@@ -238,7 +238,7 @@ export default function AboutContent() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold text-white mb-4">Portfolio Video</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">Portfolio Video</h2>
             <p className="text-xl text-gray-400">A quick overview of my work</p>
           </motion.div>
 
@@ -246,7 +246,7 @@ export default function AboutContent() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative rounded-3xl overflow-hidden bg-gray-800"
+            className="relative rounded-2xl overflow-hidden bg-gray-800"
           >
             <video
               ref={videoRef}
@@ -319,21 +319,21 @@ export default function AboutContent() {
       </section>
 
       {/* Timeline */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8">
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            className="mb-16"
+            className="mb-10"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-4">My Journey</h2>
-            <p className="text-xl text-gray-600">Key milestones in my career</p>
+            <h2 className="text-3xl font-bold mb-4">My Journey</h2>
+            <p className="text-xl text-muted-foreground">Key milestones in my career</p>
           </motion.div>
 
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-200 md:left-1/2 md:-translate-x-1/2" />
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-muted md:left-1/2 md:-translate-x-1/2" />
 
             <div className="space-y-12">
               {timeline.map((item, index) => (
@@ -346,13 +346,13 @@ export default function AboutContent() {
                   className={`relative md:w-1/2 ${index % 2 === 0 ? 'md:pr-12 md:ml-auto' : 'md:pl-12'}`}
                 >
                   {/* Year badge */}
-                  <div className={`absolute left-8 top-0 w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white font-bold md:left-1/2 md:-translate-x-1/2 ${index % 2 === 0 ? 'md:-translate-x-1/2' : ''}`}>
+                  <div className={`absolute left-8 top-0 w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-primary-foreground font-bold md:left-1/2 md:-translate-x-1/2 ${index % 2 === 0 ? 'md:-translate-x-1/2' : ''}`}>
                     {item.year}
                   </div>
 
-                  <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm ml-24 md:ml-0">
+                  <div className="bg-card rounded-2xl p-6 border border-border shadow-sm ml-24 md:ml-0">
                     <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                    <p className="text-gray-600">{item.description}</p>
+                    <p className="text-muted-foreground">{item.description}</p>
                   </div>
                 </motion.div>
               ))}
@@ -362,16 +362,16 @@ export default function AboutContent() {
       </section>
 
       {/* Contact */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-muted">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            className="mb-16"
+            className="mb-10"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-4">Get In Touch</h2>
-            <p className="text-xl text-gray-600">Let's connect and build something amazing</p>
+            <h2 className="text-3xl font-bold mb-4">Get In Touch</h2>
+            <p className="text-xl text-muted-foreground">Let's connect and build something amazing</p>
           </motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -382,10 +382,10 @@ export default function AboutContent() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-6 text-center border border-gray-200 hover:border-indigo-300 transition-colors hover:-translate-y-1"
+                  className="bg-card rounded-2xl p-6 text-center border border-border hover:border-primary/40 transition-colors hover:-translate-y-1"
                 >
-                  <Icon className="w-8 h-8 text-indigo-600 mx-auto mb-4" />
-                  <p className="font-medium text-gray-900">{contact.label}</p>
+                  <Icon className="w-8 h-8 text-primary mx-auto mb-4" />
+                  <p className="font-medium text-foreground">{contact.label}</p>
                 </motion.div>
               );
 

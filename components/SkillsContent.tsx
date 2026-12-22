@@ -94,22 +94,22 @@ const stagger = {
 
 export default function SkillsContent() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <motion.div
             className="max-w-3xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="text-5xl sm:text-6xl font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl font-bold mb-6">
               ATBRIZ
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-chart-2">
                 Skills & Expertise
               </span>
             </h1>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-muted-foreground">
               Technologies and tools I use to build exceptional digital experiences
             </p>
           </motion.div>
@@ -117,7 +117,7 @@ export default function SkillsContent() {
       </section>
 
       {/* Skill Categories - Vertical Cards */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-muted">
         <div className="mx-auto max-w-7xl">
           <div className="grid md:grid-cols-2 gap-6">
             {skillCategories.map((category, index) => {
@@ -129,13 +129,13 @@ export default function SkillsContent() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-3xl p-8 border border-gray-200 hover:border-indigo-300 transition-all hover:shadow-lg"
+                  className="bg-card rounded-2xl p-6 border border-border hover:border-primary/40 transition-all hover:shadow-lg"
                 >
                   <div className="flex items-start justify-between mb-8">
                     <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center`}>
                       <Icon className="w-8 h-8 text-white" />
                     </div>
-                    <span className="text-sm text-gray-500 font-medium">{category.skills.length} skills</span>
+                    <span className="text-sm text-muted-foreground font-medium">{category.skills.length} skills</span>
                   </div>
 
                   <h3 className="text-2xl font-bold mb-6">{category.name}</h3>
@@ -144,10 +144,10 @@ export default function SkillsContent() {
                     {category.skills.map((skill) => (
                       <div key={skill.name}>
                         <div className="flex justify-between mb-2">
-                          <span className="font-medium text-gray-900">{skill.name}</span>
-                          <span className="text-sm text-gray-500">{skill.level}%</span>
+                          <span className="font-medium text-foreground">{skill.name}</span>
+                          <span className="text-sm text-muted-foreground">{skill.level}%</span>
                         </div>
-                        <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div className="h-2 bg-muted rounded-full overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             whileInView={{ width: `${skill.level}%` }}
@@ -167,16 +167,16 @@ export default function SkillsContent() {
       </section>
 
       {/* Tools Grid - Unique Layout */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8">
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            className="mb-16"
+            className="mb-10"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-4">Tools & Technologies</h2>
-            <p className="text-xl text-gray-600">Development tools I use daily</p>
+            <h2 className="text-3xl font-bold mb-4">Tools & Technologies</h2>
+            <p className="text-xl text-muted-foreground">Development tools I use daily</p>
           </motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -187,13 +187,13 @@ export default function SkillsContent() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
-                className="bg-gray-50 rounded-2xl p-6 hover:bg-indigo-50 transition-colors group"
+                className="bg-muted rounded-2xl p-6 hover:bg-primary/10 transition-colors group"
               >
-                <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-sm">
-                  <Zap className="w-5 h-5 text-indigo-600" />
+                <div className="w-10 h-10 bg-card rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-sm">
+                  <Zap className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-1">{tool.name}</h3>
-                <p className="text-sm text-gray-500">{tool.category}</p>
+                <h3 className="font-semibold text-foreground mb-1">{tool.name}</h3>
+                <p className="text-sm text-muted-foreground">{tool.category}</p>
               </motion.div>
             ))}
           </div>
@@ -201,15 +201,15 @@ export default function SkillsContent() {
       </section>
 
       {/* Experience Timeline */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 bg-gray-900">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gray-900">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            className="mb-16"
+            className="mb-10"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold text-white mb-4">Experience Level</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">Experience Level</h2>
             <p className="text-xl text-gray-400">Years of hands-on experience</p>
           </motion.div>
 
@@ -221,7 +221,7 @@ export default function SkillsContent() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-gray-800 rounded-3xl p-8 border border-gray-700"
+                className="bg-gray-800 rounded-2xl p-6 border border-gray-700"
               >
                 <div className="flex items-start justify-between mb-6">
                   <div>
@@ -229,8 +229,8 @@ export default function SkillsContent() {
                     <p className="text-gray-400">{exp.description}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-3xl font-bold text-indigo-400">{exp.level}%</p>
-                    <p className="text-sm text-gray-500">{exp.years}</p>
+                    <p className="text-3xl font-bold text-chart-2">{exp.level}%</p>
+                    <p className="text-sm text-gray-400">{exp.years}</p>
                   </div>
                 </div>
 
@@ -240,13 +240,13 @@ export default function SkillsContent() {
                     whileInView={{ width: `${exp.level}%` }}
                     viewport={{ once: true }}
                     transition={{ duration: 1.5, delay: 0.3 }}
-                    className="absolute inset-y-0 left-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
+                    className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-chart-2 rounded-full"
                   />
                 </div>
 
                 <div className="mt-6 flex items-center gap-4">
-                  <Cpu className="w-5 h-5 text-indigo-400" />
-                  <GitBranch className="w-5 h-5 text-purple-400" />
+                  <Cpu className="w-5 h-5 text-chart-2" />
+                  <GitBranch className="w-5 h-5 text-chart-2" />
                   <Layout className="w-5 h-5 text-pink-400" />
                 </div>
               </motion.div>
@@ -256,20 +256,20 @@ export default function SkillsContent() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-50 to-purple-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gradient-to-br from-primary/5 to-chart-2/5">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-6">Let's build something together</h2>
-            <p className="text-xl text-gray-600 mb-10">
+            <h2 className="text-3xl font-bold mb-6">Let's build something together</h2>
+            <p className="text-xl text-muted-foreground mb-10">
               Have a project in mind? I'd love to hear about it.
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
             >
               Get in touch
             </a>

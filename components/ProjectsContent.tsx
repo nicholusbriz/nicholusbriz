@@ -85,21 +85,21 @@ export default function ProjectsContent() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="text-5xl sm:text-6xl font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl font-bold mb-6">
               ATBRIZ
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-chart-2">
                 Projects
               </span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl">
+            <p className="text-xl text-muted-foreground max-w-2xl">
               A showcase of my work building scalable applications and solving real-world problems
             </p>
           </motion.div>
@@ -107,7 +107,7 @@ export default function ProjectsContent() {
       </section>
 
       {/* Category Filter - Pill design */}
-      <section className="px-4 py-8 sm:px-6 lg:px-8 border-b border-gray-200">
+      <section className="px-4 py-8 sm:px-6 lg:px-8 border-b border-border">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap gap-3">
             {categories.map((category) => (
@@ -116,8 +116,8 @@ export default function ProjectsContent() {
                 onClick={() => setActiveCategory(category)}
                 className={`px-6 py-3 rounded-full text-sm font-medium transition-all ${
                   activeCategory === category
-                    ? 'bg-gray-900 text-white'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {category}
@@ -129,7 +129,7 @@ export default function ProjectsContent() {
 
       {/* Featured Projects - Large asymmetric cards */}
       {featuredProjects.length > 0 && (
-        <section className="px-4 py-24 sm:px-6 lg:px-8">
+        <section className="px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <div className="grid md:grid-cols-2 gap-8">
               {featuredProjects.map((project, index) => (
@@ -141,7 +141,7 @@ export default function ProjectsContent() {
                   transition={{ delay: index * 0.1 }}
                   className="group"
                 >
-                  <div className="relative overflow-hidden rounded-3xl bg-gray-50 border border-gray-200 hover:border-indigo-300 transition-all">
+                  <div className="relative overflow-hidden rounded-2xl bg-muted border border-border hover:border-primary/40 transition-all">
                     {/* Image */}
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <Image
@@ -160,15 +160,15 @@ export default function ProjectsContent() {
                     </div>
 
                     {/* Content */}
-                    <div className="p-8">
+                    <div className="p-6">
                       <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
-                      <p className="text-gray-600 mb-6 line-clamp-2">{project.description}</p>
+                      <p className="text-muted-foreground mb-6 line-clamp-2">{project.description}</p>
 
                       <div className="flex flex-wrap gap-2 mb-6">
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 rounded-lg text-sm text-gray-700"
+                            className="flex items-center gap-1.5 px-3 py-1.5 bg-muted rounded-lg text-sm text-foreground"
                           >
                             {getTechIcon(tag)}
                             {tag}
@@ -180,7 +180,7 @@ export default function ProjectsContent() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-indigo-600 font-medium group-hover:gap-3 transition-all"
+                        className="inline-flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all"
                       >
                         View Project
                         <ExternalLink size={18} />
@@ -196,7 +196,7 @@ export default function ProjectsContent() {
 
       {/* Other Projects - Compact grid */}
       {otherProjects.length > 0 && (
-        <section className="px-4 py-24 sm:px-6 lg:px-8 bg-gray-50">
+        <section className="px-4 py-16 sm:px-6 lg:px-8 bg-muted">
           <div className="mx-auto max-w-7xl">
             <h2 className="text-3xl font-bold mb-8">More Projects</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -209,7 +209,7 @@ export default function ProjectsContent() {
                   transition={{ delay: index * 0.05 }}
                   className="group"
                 >
-                  <div className="bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-indigo-300 transition-all hover:shadow-lg">
+                  <div className="bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-all hover:shadow-lg">
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <Image
                         src={project.image}
@@ -221,15 +221,15 @@ export default function ProjectsContent() {
                     <div className="p-6">
                       <div className="flex items-center gap-2 mb-3">
                         {getCategoryIcon(project.category)}
-                        <span className="text-xs text-gray-500">{project.category}</span>
+                        <span className="text-xs text-muted-foreground">{project.category}</span>
                       </div>
                       <h3 className="text-lg font-bold mb-2">{project.title}</h3>
-                      <p className="text-gray-600 text-sm mb-4 line-clamp-2">{project.description}</p>
+                      <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{project.description}</p>
                       <div className="flex flex-wrap gap-2 mb-4">
                         {project.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600"
+                            className="px-2 py-1 bg-muted rounded text-xs text-muted-foreground"
                           >
                             {tag}
                           </span>
@@ -239,7 +239,7 @@ export default function ProjectsContent() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm text-indigo-600 font-medium"
+                        className="inline-flex items-center gap-2 text-sm text-primary font-medium"
                       >
                         View
                         <ExternalLink size={14} />
@@ -254,16 +254,16 @@ export default function ProjectsContent() {
       )}
 
       {/* Process Section */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8">
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            className="mb-16"
+            className="mb-10"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-4">How I Work</h2>
-            <p className="text-xl text-gray-600">From idea to deployment</p>
+            <h2 className="text-3xl font-bold mb-4">How I Work</h2>
+            <p className="text-xl text-muted-foreground">From idea to deployment</p>
           </motion.div>
 
           <div className="grid md:grid-cols-4 gap-8">
@@ -281,9 +281,9 @@ export default function ProjectsContent() {
                 transition={{ delay: index * 0.1 }}
                 className="relative"
               >
-                <div className="text-6xl font-bold text-gray-200 mb-4">{item.step}</div>
+                <div className="text-6xl font-bold text-muted mb-4">{item.step}</div>
                 <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                <p className="text-gray-600">{item.desc}</p>
+                <p className="text-muted-foreground">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -291,20 +291,20 @@ export default function ProjectsContent() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-50 to-purple-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gradient-to-br from-primary/5 to-chart-2/5">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-6">Have a project in mind?</h2>
-            <p className="text-xl text-gray-600 mb-10">
+            <h2 className="text-3xl font-bold mb-6">Have a project in mind?</h2>
+            <p className="text-xl text-muted-foreground mb-10">
               Let's discuss how I can help bring your ideas to life.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
             >
               Start a conversation
               <ArrowRight size={18} />

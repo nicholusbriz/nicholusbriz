@@ -68,38 +68,38 @@ export default function CertificatesContent() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <motion.div
             className="max-w-3xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="text-5xl sm:text-6xl font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl font-bold mb-6">
               Professional
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-chart-2">
                 Certifications
               </span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl">
+            <p className="text-xl text-muted-foreground max-w-2xl">
               Recognized certifications that validate my expertise and commitment to continuous learning
             </p>
 
             {/* Stats */}
-            <div className="flex gap-12 mt-12 pt-8 border-t border-gray-200">
+            <div className="flex gap-12 mt-12 pt-8 border-t border-border">
               <div>
-                <div className="text-4xl font-bold text-gray-900">{certificates.length}</div>
-                <div className="text-sm text-gray-500 mt-1">Certifications</div>
+                <div className="text-3xl font-bold text-foreground">{certificates.length}</div>
+                <div className="text-sm text-muted-foreground mt-1">Certifications</div>
               </div>
               <div>
-                <div className="text-4xl font-bold text-gray-900">2024</div>
-                <div className="text-sm text-gray-500 mt-1">Latest Issue</div>
+                <div className="text-3xl font-bold text-foreground">2024</div>
+                <div className="text-sm text-muted-foreground mt-1">Latest Issue</div>
               </div>
               <div>
-                <div className="text-4xl font-bold text-gray-900">100%</div>
-                <div className="text-sm text-gray-500 mt-1">Completion Rate</div>
+                <div className="text-3xl font-bold text-foreground">100%</div>
+                <div className="text-sm text-muted-foreground mt-1">Completion Rate</div>
               </div>
             </div>
           </motion.div>
@@ -107,7 +107,7 @@ export default function CertificatesContent() {
       </section>
 
       {/* Certificates Grid - Masonry-style layout */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 bg-muted">
         <div className="mx-auto max-w-7xl">
           <motion.div
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -122,38 +122,38 @@ export default function CertificatesContent() {
                 variants={reveal}
                 className="group"
               >
-                <div className="bg-white rounded-3xl overflow-hidden border border-gray-200 hover:border-indigo-300 transition-all hover:shadow-xl">
+                <div className="bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-all hover:shadow-xl">
                   {/* Header */}
-                  <div className="relative h-48 bg-gradient-to-br from-indigo-500 to-purple-600 p-8">
+                  <div className="relative h-48 bg-gradient-to-br from-primary to-chart-2 p-6">
                     <div className="absolute top-4 right-4">
-                      <span className="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs text-white font-medium">
+                      <span className="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs text-primary-foreground font-medium">
                         {cert.category}
                       </span>
                     </div>
-                    <Award className="w-16 h-16 text-white/80 mb-4" />
-                    <h3 className="text-2xl font-bold text-white">{cert.title}</h3>
+                    <Award className="w-16 h-16 text-primary-foreground/80 mb-4" />
+                    <h3 className="text-2xl font-bold text-primary-foreground">{cert.title}</h3>
                   </div>
 
                   {/* Content */}
-                  <div className="p-8">
-                    <p className="text-gray-600 mb-6 line-clamp-2">{cert.description}</p>
+                  <div className="p-6">
+                    <p className="text-muted-foreground mb-6 line-clamp-2">{cert.description}</p>
 
                     {/* Metadata */}
                     <div className="space-y-3 mb-6">
                       <div className="flex items-center gap-3 text-sm">
-                        <Building2 className="w-4 h-4 text-indigo-600" />
-                        <span className="text-gray-500">Issuer:</span>
-                        <span className="font-medium text-gray-900">{cert.issuer}</span>
+                        <Building2 className="w-4 h-4 text-primary" />
+                        <span className="text-muted-foreground">Issuer:</span>
+                        <span className="font-medium text-foreground">{cert.issuer}</span>
                       </div>
                       <div className="flex items-center gap-3 text-sm">
-                        <Calendar className="w-4 h-4 text-indigo-600" />
-                        <span className="text-gray-500">Date:</span>
-                        <span className="font-medium text-gray-900">{cert.date}</span>
+                        <Calendar className="w-4 h-4 text-primary" />
+                        <span className="text-muted-foreground">Date:</span>
+                        <span className="font-medium text-foreground">{cert.date}</span>
                       </div>
                       <div className="flex items-center gap-3 text-sm">
-                        <CheckCircle className="w-4 h-4 text-green-600" />
-                        <span className="text-gray-500">Status:</span>
-                        <span className="font-medium text-green-600">{cert.status}</span>
+                        <CheckCircle className="w-4 h-4 text-emerald-500" />
+                        <span className="text-muted-foreground">Status:</span>
+                        <span className="font-medium text-emerald-500">{cert.status}</span>
                       </div>
                     </div>
 
@@ -161,7 +161,7 @@ export default function CertificatesContent() {
                     <div className="flex gap-3">
                       <button
                         onClick={() => setExpandedCert(expandedCert === cert.id ? null : cert.id)}
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-colors"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-primary text-primary-foreground rounded-xl font-medium hover:bg-primary/90 transition-colors"
                       >
                         <Eye size={16} />
                         {expandedCert === cert.id ? 'Close' : 'Preview'}
@@ -169,7 +169,7 @@ export default function CertificatesContent() {
                       <a
                         href={cert.file}
                         download
-                        className="inline-flex items-center justify-center px-4 py-3 border-2 border-gray-200 rounded-xl hover:border-gray-300 transition-colors"
+                        className="inline-flex items-center justify-center px-4 py-3 border-2 border-border rounded-xl hover:border-primary/50 transition-colors"
                       >
                         <Download size={16} />
                       </a>
@@ -201,30 +201,30 @@ export default function CertificatesContent() {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="mb-6 flex items-center justify-between bg-white rounded-2xl p-6 shadow-lg">
+              <div className="mb-6 flex items-center justify-between bg-card rounded-2xl p-6 shadow-lg">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center">
-                    <Award className="w-6 h-6 text-indigo-600" />
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                    <Award className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-gray-900">
+                    <h3 className="font-bold text-foreground">
                       {certificates.find(c => c.id === expandedCert)?.title}
                     </h3>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted-foreground">
                       {certificates.find(c => c.id === expandedCert)?.issuer}
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setExpandedCert(null)}
-                  className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+                  className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center hover:bg-accent transition-colors"
                 >
                   <X size={20} />
                 </button>
               </div>
 
               {/* Certificate iframe */}
-              <div className="overflow-hidden rounded-2xl bg-white shadow-2xl">
+              <div className="overflow-hidden rounded-2xl bg-card shadow-2xl">
                 <div className="h-[calc(100vh-280px)]">
                   <iframe
                     src={certificates.find(c => c.id === expandedCert)?.file}
@@ -240,7 +240,7 @@ export default function CertificatesContent() {
                   href={certificates.find(c => c.id === expandedCert)?.file}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-white rounded-xl font-medium text-gray-900 border-2 border-gray-200 hover:border-gray-300 transition-colors"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-card rounded-xl font-medium text-foreground border-2 border-border hover:border-border transition-colors"
                 >
                   <ExternalLink size={18} />
                   Open in New Tab
@@ -248,7 +248,7 @@ export default function CertificatesContent() {
                 <a
                   href={certificates.find(c => c.id === expandedCert)?.file}
                   download
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-indigo-600 rounded-xl font-medium text-white hover:bg-indigo-700 transition-colors"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-primary rounded-xl font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   <Download size={18} />
                   Download PDF
@@ -260,30 +260,30 @@ export default function CertificatesContent() {
       </AnimatePresence>
 
       {/* CTA */}
-      <section className="px-4 py-24 sm:px-6 lg:px-8">
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-indigo-100 rounded-3xl mb-6">
-              <FileText className="w-10 h-10 text-indigo-600" />
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-2xl mb-6">
+              <FileText className="w-10 h-10 text-primary" />
             </div>
-            <h2 className="text-4xl font-bold mb-6">Ready to Collaborate?</h2>
-            <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold mb-6">Ready to Collaborate?</h2>
+            <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
               I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
               >
                 Get In Touch
               </a>
               <a
                 href="/projects"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-300 rounded-xl font-medium hover:border-gray-400 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-border rounded-xl font-medium hover:border-primary/50 transition-colors"
               >
                 View Projects
               </a>
